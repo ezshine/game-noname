@@ -1,0 +1,13 @@
+// Cloudflare Workers 纯静态部署配置（没有 Worker 脚本，所有请求都是免费的静态资源请求）
+// 部署：npx wrangler deploy
+// 本地预览：npx wrangler dev
+{
+	"name": "noname",
+	"compatibility_date": "2026-11-01",
+	"assets": {
+		// 直接把项目根目录当作静态资源目录，不需要上传的文件写在 .assetsignore 里
+		"directory": "./",
+		// 找不到的文件返回 404（游戏会探测可选文件，不能回退到 index.html）
+		"not_found_handling": "none"
+	}
+}

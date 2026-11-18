@@ -1,0 +1,44 @@
+# Cloudflare Workers 静态资源部署时不上传的文件（语法同 .gitignore）
+# 免费版限制：每个版本最多 20,000 个文件，单文件最大 25 MiB
+
+# 版本控制 / 编辑器 / 系统文件
+.git
+.github
+.gitignore
+.gitkeep
+.vscode
+.idea
+.editorconfig
+.DS_Store
+Thumbs.db
+
+# Wrangler 自身
+.wrangler
+wrangler.jsonc
+wrangler.toml
+
+# 服务端程序：纯静态部署用不到（exe 约 84 MB，超过单文件上限）
+/noname-server.exe
+/noname-server.js
+/node_modules
+
+# 开发工具配置
+/.eslintrc.json
+/eslint.config.mjs
+/.prettierrc
+/prettier.config.mjs
+/.mise.toml
+/deno.json
+/deno.lock
+/tsconfig.json
+/jsconfig.json
+/package.json
+/package-lock.json
+/pnpm-lock.yaml
+/bun.lockb
+
+# 文档
+/docs
+/README.md
+/CONTRIBUTING.md
+/CODE_OF_CONDUCT.md

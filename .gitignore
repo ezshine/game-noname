@@ -41,3 +41,6 @@ update.html
 update.js
 *.txt
 *.pdf
+
+# Cloudflare wrangler 本地缓存
+.wrangler
