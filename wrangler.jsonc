@@ -2,7 +2,7 @@
 // 部署：npx wrangler deploy
 // 本地预览：npx wrangler dev
 {
-	"name": "noname",
+	"name": "game-noname",
 	"compatibility_date": "2026-11-01",
 	"assets": {
 		// 直接把项目根目录当作静态资源目录，不需要上传的文件写在 .assetsignore 里
