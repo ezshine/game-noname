@@ -343,6 +343,14 @@ export async function boot() {
 			}
 		}
 	}
+	// 联机模式只在 GGEMU 页面（iframe）里提供：用 GGEMU 房间联机（见 noname/util/ggemuRoom.js）；
+	// 浏览器里单独打开无名杀时不显示「联机」（客户端/Node 服务器模式不受影响）。
+	if (window.parent === window && !Reflect.get(window, "isNonameServer") && typeof window.require !== "function" && config.get("all").mode.includes("connect")) {
+		config.get("all").mode.remove("connect");
+		if (config.get("mode") === "connect") {
+			config.set("mode", config.get("all").mode[0] || "identity");
+		}
+	}
 	if (config.get("all").mode.length == 0) {
 		config.get("all").mode.push("identity");
 		lib.translate.identity = "身份";
