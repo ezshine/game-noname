@@ -4320,7 +4320,7 @@ player.removeVirtualEquip(card);
 		if (!window.isNonameServer) {
 			var me = game.connectPlayers[0];
 			me.setIdentity("zhu");
-			me.initOL(get.connectNickname(), lib.config.connect_avatar);
+			me.initOL(get.connectNickname(), get.connectAvatar());
 			me.playerid = "1";
 			game.onlinezhu = "1";
 		}

@@ -175,7 +175,7 @@ export class Click {
 							day: parseInt(daysselect.value),
 							hour: parseInt(hoursselect.value),
 							nickname: get.connectNickname(),
-							avatar: lib.config.connect_avatar,
+							avatar: get.connectAvatar(),
 							content: get.plainText(button.input.value),
 							create: game.onlineKey,
 							members: [game.onlineKey],
@@ -228,7 +228,7 @@ export class Click {
 							day: parseInt(daysselect.value),
 							hour: parseInt(hoursselect.value),
 							nickname: get.connectNickname(),
-							avatar: lib.config.connect_avatar,
+							avatar: get.connectAvatar(),
 							content: get.plainText(button.input.value),
 						},
 						game.onlineKey
@@ -2729,7 +2729,7 @@ export class Click {
 			if (!_status.enteringroom) {
 				_status.enteringroom = true;
 				_status.enteringroomserver = this.serving;
-				game.send("server", "enter", this.key, get.connectNickname(), lib.config.connect_avatar);
+				game.send("server", "enter", this.key, get.connectNickname(), get.connectAvatar());
 			}
 		}
 	}

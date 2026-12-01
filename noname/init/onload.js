@@ -10,6 +10,7 @@ import { importMode } from "./import.js";
 import { Mutex } from "../util/mutex.js";
 import { load } from "../util/config.js";
 import { loadCard, loadCardPile, loadCharacter, loadExtension, loadMode, loadPlay } from "./loading.js";
+import { installGgemuRooms, onLobbyJoinTarget } from "../util/ggemuRoom.js";
 
 export async function onload() {
 	const libOnload = lib.onload;
@@ -132,7 +133,18 @@ export async function onload() {
 		let { promise, resolve } = Promise.withResolvers();
 		await splash.init(node, resolve);
 
+		// 从 GGEMU 大厅链接进来时不用选模式，直接进联机界面并加入房间
+		const stopLobbyJoin = onLobbyJoinTarget(() => {
+			// 走选择画面自己的点击流程（它的退场动画要用到被点的那一项）
+			const connectNode = node.querySelector('[link="connect"]');
+			if (connectNode && typeof splash.click === "function") {
+				splash.click("connect", connectNode);
+			} else {
+				resolve("connect");
+			}
+		});
 		let result = await promise;
+		stopLobbyJoin();
 
 		let splashInRemoing = await splash.dispose(node);
 		if (!splashInRemoing) {
@@ -166,6 +178,8 @@ export async function onload() {
 	}
 
 	// 我不好说，但我尊重水乎的想法
+	// 「随机」放在第一项，也是默认值：联机时每次运行随机一个武将当头像（见 get.connectAvatar）
+	lib.mode.connect.config.connect_avatar.item.random = "随机";
 	Object.keys(lib.character)
 		.toSorted(lib.sort.capt)
 		.forEach(character => {
@@ -243,6 +257,9 @@ export async function onload() {
 		lib.init.startBefore();
 		delete lib.init.startBefore;
 	}
+
+	// GGEMU 页面里用 GGEMU 房间 + WebRTC 联机（浏览器里没有 ws 服务器）
+	installGgemuRooms({ lib, game, ui, get, _status });
 
 	ui.create.arena();
 	game.createEvent("game", false).setContent(lib.init.start);

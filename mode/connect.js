@@ -9,7 +9,7 @@ export default () => {
 		start() {
 			var directstartmode = lib.config.directstartmode;
 			ui.create.menu(true);
-			event.textnode = ui.create.div("", "输入联机地址");
+			event.textnode = window.nonameGGEMURoom ? null : ui.create.div("", "输入联机地址");
 			var createNode = function () {
 				if (event.created) {
 					return;
@@ -202,8 +202,35 @@ export default () => {
 				}
 				lib.init.onfree();
 			};
+			// GGEMU 页面里：只用 GGEMU 房间联机（noname/util/ggemuRoom.js），不显示地址输入
+			var ggemuRooms = window.nonameGGEMURoom;
+			var createGgemuNode = function () {
+				ggemuRooms.renderConnectScreen({
+					connect: function (address, done) {
+						// 房主是陌生玩家的浏览器：不问「是否信任服务器代码」，一律在隔离沙盒里运行房主发来的代码
+						game.requireSandboxOn();
+						game.connect(address, function (success) {
+							if (success) {
+								var info = lib.config.reconnect_info;
+								if (info && info[0] == _status.ip) {
+									game.onlineID = info[1];
+									if (typeof (game.roomId = info[2]) == "string") {
+										game.roomIdServer = true;
+									}
+								}
+							} else {
+								alert(ggemuRooms.takeError() || "连接失败");
+							}
+							done(success);
+						});
+					},
+				});
+				lib.init.onfree();
+			};
 			if (window.isNonameServer) {
 				game.connect(window.isNonameServerIp || "localhost");
+			} else if (ggemuRooms) {
+				createGgemuNode();
 			} else {
 				createNode();
 			}
@@ -214,7 +241,7 @@ export default () => {
 					localStorage.setItem(lib.configprefix + "key", game.onlineKey);
 				}
 			}
-			_status.connectDenied = createNode;
+			_status.connectDenied = ggemuRooms ? createGgemuNode : createNode;
 			setTimeout(lib.init.onfree, 1000);
 		},
 	};

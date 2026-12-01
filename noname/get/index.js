@@ -19,6 +19,9 @@ import { GetCompatible } from "./compatible.js";
 // 尽可能减少碰撞喵（应该不会碰撞的吧）
 const TYPE_KEY = "a60e024487f63a67c634d782aaaf1127";
 
+
+/** 联机头像设为「随机」时，本次运行挑中的武将 */
+let randomConnectAvatar = "";
 export class Get extends GetCompatible {
 	is = new Is();
 	promises = new Promises();
@@ -717,6 +720,24 @@ export class Get extends GetCompatible {
 	}
 	connectNickname() {
 		return typeof lib.config.connect_nickname == "string" ? lib.config.connect_nickname.slice(0, 12) : "无名玩家";
+	}
+	/**
+	 * 联机头像：设置为「随机」（默认）或选的武将不存在时，本次运行随机挑一个武将，之后一直用它（重连也不变）
+	 * @returns { string }
+	 */
+	connectAvatar() {
+		const avatar = lib.config.connect_avatar;
+		if (typeof avatar == "string" && avatar != "random" && lib.character[avatar]) {
+			return avatar;
+		}
+		if (!randomConnectAvatar || !lib.character[randomConnectAvatar]) {
+			const list = Object.keys(lib.character).filter(name => {
+				const info = lib.character[name];
+				return info && !info.isUnseen && !info.isBoss && !info.isHiddenBoss && !info.isMinskin;
+			});
+			randomConnectAvatar = list.length ? list[Math.floor(Math.random() * list.length)] : "caocao";
+		}
+		return randomConnectAvatar;
 	}
 	/**
 	 * 返回智囊牌名组成的数组

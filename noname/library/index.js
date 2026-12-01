@@ -7135,7 +7135,7 @@ export class Library {
 				},
 				connect_avatar: {
 					name: "联机头像",
-					init: "caocao",
+					init: "random",
 					item: {},
 					frequent: true,
 					onclick(item) {
@@ -14098,7 +14098,7 @@ export class Library {
 					{
 						id: game.onlineID,
 						onlineKey: game.onlineKey,
-						avatar: lib.config.connect_avatar,
+						avatar: get.connectAvatar(),
 						nickname: get.connectNickname(),
 						versionLocal: lib.version,
 						extension: lib.config.extensions.some(ext => lib.config[`extension_${ext}_enable`]),
@@ -14174,7 +14174,7 @@ export class Library {
 				ui.auto.hide();
 
 				clearTimeout(_status.createNodeTimeout);
-				game.send("server", "changeAvatar", get.connectNickname(), lib.config.connect_avatar);
+				game.send("server", "changeAvatar", get.connectNickname(), get.connectAvatar());
 
 				var proceed = function () {
 					game.ip = get.trimip(_status.ip);
@@ -14247,7 +14247,7 @@ export class Library {
 											n--;
 											if (findRoom(id)) {
 												clearInterval(interval);
-												game.send("server", "enter", id, get.connectNickname(), lib.config.connect_avatar);
+												game.send("server", "enter", id, get.connectNickname(), get.connectAvatar());
 											}
 										} else {
 											ui.create.connecting(true);
@@ -14286,7 +14286,7 @@ export class Library {
 							}
 						} else {
 							ui.create.connecting();
-							game.send("server", game.roomId == game.onlineKey ? "create" : "enter", game.roomId, get.connectNickname(), lib.config.connect_avatar);
+							game.send("server", game.roomId == game.onlineKey ? "create" : "enter", game.roomId, get.connectNickname(), get.connectAvatar());
 						}
 					}
 					lib.init.onfree();

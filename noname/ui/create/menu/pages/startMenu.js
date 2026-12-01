@@ -77,9 +77,9 @@ export const startMenu = function (connectMenu) {
 						}
 						config.banned = lib.config["connect_" + active.mode + "_banned"];
 						config.bannedcards = lib.config["connect_" + active.mode + "_bannedcards"];
-						game.send("server", "create", game.onlineKey, get.connectNickname(), lib.config.connect_avatar, config, active.mode);
+						game.send("server", "create", game.onlineKey, get.connectNickname(), get.connectAvatar(), config, active.mode);
 					} else {
-						game.send("server", "create", game.onlineKey, get.connectNickname(), lib.config.connect_avatar);
+						game.send("server", "create", game.onlineKey, get.connectNickname(), get.connectAvatar());
 					}
 				} else {
 					localStorage.setItem(lib.configprefix + "directstart", true);

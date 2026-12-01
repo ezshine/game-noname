@@ -189,8 +189,15 @@
 					});
 			}
 		} catch (e_1) {
-			console.log("serviceWorker加载失败: ", e_1);
-			return alert(globalText.SERVICE_WORKER_LOAD_FAILED);
+			// 嵌在别的网站里（如 GGEMU 的 iframe）时，隐私模式、Safari 或屏蔽第三方 Cookie 的浏览器
+			// 不允许注册 serviceWorker。serviceWorker 只用来即时编译 .ts/.vue，游戏本体都是 .js，
+			// 所以这种情况下不再中止，直接继续加载（需要 .ts 的扩展可能无法使用）。
+			if (window.parent !== window) {
+				console.warn("serviceWorker加载失败，以无 serviceWorker 模式继续: ", e_1);
+			} else {
+				console.log("serviceWorker加载失败: ", e_1);
+				return alert(globalText.SERVICE_WORKER_LOAD_FAILED);
+			}
 		}
 	}
 
