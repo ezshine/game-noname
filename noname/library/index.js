@@ -1092,7 +1092,7 @@ export class Library {
 				show_splash: {
 					name: "显示开始界面",
 					intro: "游戏开始前进入模式选择画面",
-					init: "init",
+					init: "always",
 					item: {
 						off: "关闭",
 						init: "首次启动",
@@ -4819,22 +4819,6 @@ export class Library {
 										game.reload();
 									}
 								});
-							}, 500);
-						}
-					},
-					clear: true,
-				},
-				reset_tutorial: {
-					name: "重置新手向导",
-					onclick() {
-						if (this.firstChild.innerHTML != "已重置") {
-							this.firstChild.innerHTML = "已重置";
-							game.saveConfig("new_tutorial", false);
-							game.saveConfig("prompt_hidebg");
-							game.saveConfig("prompt_hidepack");
-							var that = this;
-							setTimeout(function () {
-								that.firstChild.innerHTML = "重置新手向导";
 							}, 500);
 						}
 					},

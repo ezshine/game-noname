@@ -144,6 +144,10 @@ window.config = {
 	addedpile: {},
 
 	mode: "identity",
+	// 每次进游戏都先显示模式选择画面（原默认「首次启动」）
+	show_splash: "always",
+	// 不显示身份模式第一局的新手向导（「选项 → 其它 → 重置新手向导」也已去掉）
+	new_tutorial: true,
 	mode_config: {
 		global: {
 			player_number: 8,
